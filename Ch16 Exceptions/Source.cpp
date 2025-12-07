@@ -5,3 +5,48 @@
 
 //This program accepts a letter and an offset value from the user. It then returns a letter of the alphabet determined by the offset value.
 
+
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+//Function prototype
+char character(char start, int offset);
+
+class invalidCharacterException {};
+class invalidRangeException {};
+
+int main()
+{
+	char start;
+	int offset;
+	char result;
+
+	cout << "Enter a letter: ";
+	cin >> start;
+	cout << "Enter an offset value (positive or negative): ";
+	cin >> offset;
+	try
+	{
+		result = character(start, offset);
+		cout << "The resulting letter is: " << result << endl;
+	}
+	catch (invalidCharacterException)
+	{
+		cout << "Error: The character provided is not a letter" << endl;
+	}
+	catch (invalidRangeException)
+	{
+		cout << "Error: The offset provided goes into an invalid range" << endl;
+	}
+	return 0;
+}
+
+char character(char start, int offset)
+{
+	char alphabetLower[] = "abcdefghijklmnopqrstuvwxyz";
+	char alphabetUpper[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	
+	
+	return ' '; // Placeholder return to avoid compiler error while testing
+}
