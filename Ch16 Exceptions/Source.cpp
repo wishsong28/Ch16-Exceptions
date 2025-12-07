@@ -13,6 +13,7 @@ using namespace std;
 //Function prototype
 char character(char start, int offset);
 
+//Exception classes
 class invalidCharacterException {};
 class invalidRangeException {};
 
@@ -24,7 +25,7 @@ int main()
 
 	cout << "Enter a letter: ";
 	cin >> start;
-	cout << "Enter an offset value (positive or negative): ";
+	cout << "Enter a whole number to offset (positive or negative): ";
 	cin >> offset;
 	try
 	{
@@ -33,7 +34,7 @@ int main()
 	}
 	catch (invalidCharacterException)
 	{
-		cout << "Error: The character provided is not a letter" << endl;
+		cout << "Error: The 'letter' provided is not a letter of the alphabet (A-Z)" << endl;
 	}
 	catch (invalidRangeException)
 	{
@@ -42,6 +43,9 @@ int main()
 	return 0;
 }
 
+//***************************************************************************************
+//Definition of character function to return a final letter based on passed user input	*
+//***************************************************************************************
 char character(char start, int offset)
 {
 	char alphabetLower[] = "abcdefghijklmnopqrstuvwxyz";
