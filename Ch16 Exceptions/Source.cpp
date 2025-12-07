@@ -47,6 +47,29 @@ char character(char start, int offset)
 	char alphabetLower[] = "abcdefghijklmnopqrstuvwxyz";
 	char alphabetUpper[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 	
+	if (!isalpha(start))
+	{
+		throw invalidCharacterException();
+	}
 	
-	return ' '; // Placeholder return to avoid compiler error while testing
+	if (islower(start))
+	{
+		int baseIndex = strchr(alphabetLower, start) - alphabetLower;
+		int newIndex = baseIndex + offset;
+		if (newIndex < 0 || newIndex >= 26)
+		{
+			throw invalidRangeException();
+		}
+		return alphabetLower[newIndex];
+	}
+	else // isupper(start)
+	{
+		int baseIndex = strchr(alphabetUpper, start) - alphabetUpper;
+		int newIndex = baseIndex + offset;
+		if (newIndex < 0 || newIndex >= 26)
+		{
+			throw invalidRangeException();
+		}
+		return alphabetUpper[newIndex];
+	}
 }
